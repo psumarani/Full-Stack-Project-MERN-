@@ -1,1 +1,22 @@
-node_modules
+# Dependencies
+node_modules/
+
+# VS Code
+.vscode/
+
+# Agent files
+.agent/
+
+# Graphify generated files
+graphify-out/
+
+# Environment files
+.env
+.env.local
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
