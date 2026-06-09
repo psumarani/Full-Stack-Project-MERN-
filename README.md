@@ -43,7 +43,7 @@ project-root/
 ### Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/psumarani/Full-Stack-Project-MERN-.git
 ```
 
 ### Frontend Setup
@@ -151,6 +151,4 @@ Notes
 
 Prasad Umarani
 
-Computer Science and Design Student
-
-
+## Computer Science and Design Engineer.
