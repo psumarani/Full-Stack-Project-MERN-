@@ -1,0 +1,210 @@
+openapi: 3.0.3
+info:
+  title: Keystone Backend API
+  version: 1.0.0
+  description: OpenAPI specification for the Keystone MERN backend.
+servers:
+  - url: http://localhost:8000
+
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        _id:
+          type: string
+        title:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+        description:
+          type: string
+        image:
+          type: string
+      required:
+        - title
+        - price
+
+    Order:
+      type: object
+      properties:
+        _id:
+          type: string
+        orderName:
+          type: string
+        qty:
+          type: integer
+        price:
+          type: number
+        location:
+          type: string
+        contactNo:
+          type: string
+      required:
+        - orderName
+        - qty
+        - price
+
+    Menu:
+      type: object
+      properties:
+        _id:
+          type: string
+        itemName:
+          type: string
+        price:
+          type: number
+        stock:
+          type: integer
+      required:
+        - itemName
+
+  responses:
+    BadRequest:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+              errors:
+                type: array
+                items:
+                  type: string
+
+paths:
+  /addToCart:
+    post:
+      summary: Add item to cart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Product'
+      responses:
+        '201':
+          description: Created
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /cart-items:
+    get:
+      summary: Get cart items
+      responses:
+        '200':
+          description: OK
+
+  /delete-cartItem:
+    delete:
+      summary: Delete cart item by title
+      parameters:
+        - in: query
+          name: title
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: Deleted
+        '404':
+          description: Not found
+
+  /add-menu:
+    post:
+      summary: Create menu item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Menu'
+      responses:
+        '201':
+          description: Created
+
+  /update-menu:
+    put:
+      summary: Update menu item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Menu'
+      responses:
+        '200':
+          description: Updated
+
+  /delete-menu:
+    delete:
+      summary: Delete menu item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                itemName:
+                  type: string
+      responses:
+        '200':
+          description: Deleted
+
+  /place-order:
+    post:
+      summary: Place an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
+      responses:
+        '201':
+          description: Created
+
+  /my-orders:
+    get:
+      summary: Get all orders
+      responses:
+        '200':
+          description: OK
+
+  /update-orders:
+    put:
+      summary: Update order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Order'
+      responses:
+        '200':
+          description: Updated
+
+  /delete-order:
+    delete:
+      summary: Delete order
+      parameters:
+        - in: query
+          name: orderName
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: Deleted
+
+  /getAllProducts:
+    get:
+      summary: Get master products
+      responses:
+        '200':
+          description: OK
