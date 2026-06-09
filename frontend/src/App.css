@@ -76,6 +76,34 @@ html, body, #root {
   flex-direction: column;
 }
 
+/* Signup-specific tweaks */
+.signup-form {
+  width: 360px;
+  padding: 36px;
+}
+
+.signup-form .login-title {
+  color: #e6eef9;
+  font-size: 20px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.signup-form .input-group input {
+  background: #0f1724;
+}
+
+/* Make primary buttons full-width inside forms */
+.login-form button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg,#06b6d4,#0ea5e9);
+  color: white;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+}
+
 /* Input group */
 .input-group {
   margin-bottom: 15px;
